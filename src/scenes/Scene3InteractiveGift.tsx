@@ -1,7 +1,7 @@
 import { useRef, useState, PointerEvent } from 'react';
 import confetti from 'canvas-confetti';
 import { motion } from 'motion/react';
-import { ArrowRight, Gift, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { DelicateBlossom, TwinkleStar } from '../components/PastelDecorations';
 import { audioEngine } from '../utils/audioEngine';
 
@@ -15,7 +15,7 @@ export function Scene3InteractiveGift({
   onContinueToMemories,
 }: Scene3InteractiveGiftProps) {
   const [stage, setStage] = useState<GiftStage>('wrapped');
-  const [boxTilt, setBoxTilt] = useState({ x: 0, y: 0 });
+  const [boxTilt, setBoxTilt] = useState({ x: -4, y: 0 });
   const [ribbonDrag, setRibbonDrag] = useState(0);
   const [lidLift, setLidLift] = useState(0);
 
@@ -37,7 +37,7 @@ export function Scene3InteractiveGift({
     if (stage !== 'inspected' || !dragStartRef.current) return;
     const dx = Math.abs(e.clientX - dragStartRef.current.x);
     const dy = Math.abs(e.clientY - dragStartRef.current.y);
-    const dist = Math.min(110, Math.hypot(dx, dy));
+    const dist = Math.min(115, Math.hypot(dx, dy));
     setRibbonDrag(dist);
 
     if (dist >= 58) {
@@ -56,7 +56,7 @@ export function Scene3InteractiveGift({
   const completeUntieRibbon = () => {
     if (stage === 'untied' || stage === 'opened') return;
     audioEngine.playRibbonUntie();
-    setRibbonDrag(120);
+    setRibbonDrag(130);
     setStage('untied');
   };
 
@@ -69,7 +69,7 @@ export function Scene3InteractiveGift({
   const handleLidPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
     if (stage !== 'untied' || !dragStartRef.current) return;
     const upDelta = Math.max(0, dragStartRef.current.y - e.clientY);
-    setLidLift(Math.min(80, upDelta));
+    setLidLift(Math.min(82, upDelta));
     if (upDelta >= 44) {
       dragStartRef.current = null;
       openGiftNow();
@@ -87,8 +87,8 @@ export function Scene3InteractiveGift({
     setStage('opened');
 
     confetti({
-      particleCount: 95,
-      spread: 85,
+      particleCount: 105,
+      spread: 88,
       origin: { y: 0.56 },
       colors: ['#F472B6', '#FBBF24', '#C4B5FD', '#FB923C', '#FFFFFF'],
       disableForReducedMotion: true,
@@ -98,17 +98,16 @@ export function Scene3InteractiveGift({
   const handleBoxPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (stage === 'opened') return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -14;
-    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+    const rx = -4 + ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+    const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 16;
     setBoxTilt({ x: rx, y: ry });
   };
 
   return (
     <section
       aria-label="The Interactive Gift"
-      className="safe-pt safe-pb relative flex h-[100dvh] w-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFE9F2] to-[#FFEDD5] px-5 text-center"
+      className="safe-pt safe-pb relative flex h-[100dvh] w-screen flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#FFEBF3] to-[#FFEDD5] px-5 text-center"
     >
-      {/* Subtle floating blossoms & stars */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <DelicateBlossom
           petalColor="#FBCFE8"
@@ -137,38 +136,42 @@ export function Scene3InteractiveGift({
 
         <h1 className="font-storybook mt-2 text-3xl font-bold text-[#2D1B2E] sm:text-4xl">
           {stage === 'wrapped' && 'Tap the Gift to Inspect It'}
-          {stage === 'inspected' && 'Drag the Golden Ribbon to Untie'}
+          {stage === 'inspected' && 'Drag the Satin Ribbon to Untie'}
           {stage === 'untied' && 'Swipe Up or Tap Lid to Open!'}
           {stage === 'opened' && 'Abby, today is all about YOU!'}
         </h1>
 
-        {/* Interactive 3D Gift Box Stage */}
+        {/* Realistic Studio-Lit 3D Gift Box */}
         <div
           onPointerMove={handleBoxPointerMove}
-          onPointerLeave={() => setBoxTilt({ x: 0, y: 0 })}
-          style={{
-            perspective: '1000px',
-          }}
-          className="relative mt-8 flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72"
+          onPointerLeave={() => setBoxTilt({ x: -4, y: 0 })}
+          style={{ perspective: '1100px' }}
+          className="relative mt-6 flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80"
         >
-          {/* Glowing aura when opened */}
+          {/* Ambient radiant bloom when box opens */}
           {stage === 'opened' && (
             <motion.div
               initial={{ scale: 0.4, opacity: 0 }}
-              animate={{ scale: 1.2, opacity: 1 }}
+              animate={{ scale: 1.25, opacity: 1 }}
               transition={{ duration: 0.7 }}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.7),rgba(244,114,182,0.28)_55%,transparent_75%)] blur-md"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.8),rgba(244,114,182,0.28)_55%,transparent_76%)] blur-lg"
             />
           )}
+
+          {/* Grounded ambient contact shadow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-5 h-8 w-56 rounded-full bg-[#6B2145]/22 blur-lg"
+          />
 
           <div
             style={{
               transform: `rotateX(${boxTilt.x.toFixed(1)}deg) rotateY(${boxTilt.y.toFixed(1)}deg)`,
             }}
-            className="relative flex flex-col items-center transition-transform duration-150"
+            className="relative flex flex-col items-center transition-transform duration-150 ease-out"
           >
-            {/* Interactive Ribbon Bow (Draggable in 'inspected' stage) */}
+            {/* Realistic Layered Silk Bow (Draggable in 'inspected' stage) */}
             {(stage === 'wrapped' || stage === 'inspected') && (
               <motion.button
                 type="button"
@@ -179,23 +182,45 @@ export function Scene3InteractiveGift({
                 onPointerCancel={handleRibbonPointerUp}
                 style={{
                   touchAction: 'none',
-                  transform: `translate3d(${ribbonDrag * 0.45}px, ${ribbonDrag * 0.25}px, 0) rotate(${ribbonDrag * 0.2}deg)`,
-                  opacity: Math.max(0.25, 1 - ribbonDrag / 130),
+                  transform: `translate3d(${ribbonDrag * 0.5}px, ${ribbonDrag * 0.25}px, 0) rotate(${ribbonDrag * 0.22}deg)`,
+                  opacity: Math.max(0.2, 1 - ribbonDrag / 125),
                 }}
                 aria-label={
                   stage === 'wrapped'
                     ? 'Inspect gift box'
-                    : 'Drag ribbon to untie the gift'
+                    : 'Drag satin ribbon bow to untie'
                 }
-                className="relative z-30 -mb-3 flex cursor-grab items-center justify-center p-2 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-[#DB2777]"
+                className="relative z-30 -mb-5 cursor-grab p-1 active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-[#DB2777]"
               >
-                <span className="h-8 w-10 -rotate-15 rounded-full border-4 border-[#F59E0B] bg-[#FDE68A] shadow-md" />
-                <span className="-mx-2 z-10 h-6 w-6 rounded-full border-2 border-white bg-[#F59E0B] shadow" />
-                <span className="h-8 w-10 rotate-15 rounded-full border-4 border-[#F59E0B] bg-[#FDE68A] shadow-md" />
+                <svg viewBox="0 0 180 92" className="h-20 w-40 drop-shadow-[0_8px_12px_rgba(120,53,15,0.28)]" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goldSilk" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#FEF08A" />
+                      <stop offset="45%" stopColor="#F59E0B" />
+                      <stop offset="80%" stopColor="#D97706" />
+                      <stop offset="100%" stopColor="#FEF3C7" />
+                    </linearGradient>
+                    <linearGradient id="goldSilkDark" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stopColor="#B45309" />
+                      <stop offset="100%" stopColor="#F59E0B" />
+                    </linearGradient>
+                  </defs>
+                  {/* Trailing ribbon tails */}
+                  <path d="M84 52 C68 68, 52 78, 32 88 L46 90 C62 80, 76 68, 90 56 Z" fill="url(#goldSilk)" />
+                  <path d="M96 52 C112 68, 128 78, 148 88 L134 90 C118 80, 104 68, 90 56 Z" fill="url(#goldSilk)" />
+                  {/* Back shadow loops */}
+                  <path d="M86 44 C54 14, 18 24, 24 46 C28 62, 62 56, 86 48 Z" fill="url(#goldSilkDark)" />
+                  <path d="M94 44 C126 14, 162 24, 156 46 C152 62, 118 56, 94 48 Z" fill="url(#goldSilkDark)" />
+                  {/* Front sunlit silk loops */}
+                  <path d="M87 42 C58 6, 22 18, 30 42 C36 56, 66 52, 87 46 Z" fill="url(#goldSilk)" stroke="#FFFBEB" strokeWidth="1" />
+                  <path d="M93 42 C122 6, 158 18, 150 42 C144 56, 114 52, 93 46 Z" fill="url(#goldSilk)" stroke="#FFFBEB" strokeWidth="1" />
+                  {/* Center pleated knot */}
+                  <rect x="78" y="34" width="24" height="20" rx="8" fill="url(#goldSilk)" stroke="#FFFBEB" strokeWidth="1.2" />
+                </svg>
               </motion.button>
             )}
 
-            {/* Gift Lid (Lifts open in 'opened' stage) */}
+            {/* Realistic Luxury Beveled Lid */}
             <motion.button
               type="button"
               onClick={
@@ -210,20 +235,41 @@ export function Scene3InteractiveGift({
               onPointerUp={handleLidPointerUp}
               animate={
                 stage === 'opened'
-                  ? { y: -64, rotate: -14, x: -24, opacity: 0.2 }
-                  : { y: -lidLift * 0.6, rotate: -lidLift * 0.15 }
+                  ? { y: -74, rotate: -14, x: -34, opacity: 0.16 }
+                  : { y: -lidLift * 0.65, rotate: -lidLift * 0.16 }
               }
-              transition={{ duration: 0.55, ease: 'easeOut' }}
+              transition={{ duration: 0.58, ease: 'easeOut' }}
               style={{ touchAction: stage === 'untied' ? 'none' : 'auto' }}
               aria-label={stage === 'untied' ? 'Open gift lid' : 'Gift box lid'}
-              className="relative z-20 flex h-12 w-52 items-center justify-center rounded-2xl border-2 border-white bg-gradient-to-r from-[#EC4899] via-[#F472B6] to-[#EC4899] shadow-lg sm:w-56"
+              className="relative z-20 flex flex-col items-center"
             >
-              {(stage === 'wrapped' || stage === 'inspected') && (
-                <div className="h-full w-8 bg-[#FDE68A]" />
-              )}
+              {/* Top angled bevel surface */}
+              <div
+                style={{
+                  background:
+                    'linear-gradient(135deg, #FBCFE8 0%, #F472B6 48%, #DB2777 100%)',
+                }}
+                className="relative h-5 w-52 skew-x-[-14deg] rounded-t-xl border-t border-l border-white/80 shadow-sm sm:w-60"
+              >
+                {(stage === 'wrapped' || stage === 'inspected') && (
+                  <div className="mx-auto h-full w-9 bg-gradient-to-r from-[#F59E0B] via-[#FEF08A] to-[#D97706]" />
+                )}
+              </div>
+              {/* Front vertical lid lip */}
+              <div
+                style={{
+                  background:
+                    'linear-gradient(180deg, #F472B6 0%, #DB2777 75%, #BE185D 100%)',
+                }}
+                className="relative -mt-0.5 flex h-10 w-56 items-center justify-center rounded-xl border border-white/60 shadow-[0_10px_22px_-6px_rgba(157,23,77,0.45)] sm:w-64"
+              >
+                {(stage === 'wrapped' || stage === 'inspected') && (
+                  <div className="h-full w-9 border-x border-[#FFFBEB]/60 bg-gradient-to-r from-[#D97706] via-[#FDE68A] to-[#B45309]" />
+                )}
+              </div>
             </motion.button>
 
-            {/* Gift Base */}
+            {/* Realistic Luxury Gift Box Body with Crinkled Tissue Interior */}
             <motion.button
               type="button"
               onClick={
@@ -233,37 +279,58 @@ export function Scene3InteractiveGift({
                   ? openGiftNow
                   : undefined
               }
-              whileTap={stage !== 'opened' ? { scale: 0.97 } : undefined}
+              whileTap={stage !== 'opened' ? { scale: 0.98 } : undefined}
               aria-label="Gift box base"
-              className="relative z-10 -mt-1 flex h-36 w-48 flex-col items-center justify-center overflow-hidden rounded-b-3xl border-x-2 border-b-2 border-white bg-gradient-to-b from-[#F472B6] to-[#DB2777] shadow-[0_24px_50px_-14px_rgba(219,39,119,0.45)] sm:h-40 sm:w-52"
+              className="relative z-10 -mt-1.5 flex h-36 w-52 flex-col items-center justify-center overflow-hidden rounded-b-2xl border-x border-b border-white/70 shadow-[0_24px_48px_-14px_rgba(157,23,77,0.42)] sm:h-40 sm:w-60"
+              style={{
+                background:
+                  'linear-gradient(100deg, #F9A8D4 0%, #EC4899 35%, #DB2777 72%, #9D174D 100%)',
+              }}
             >
+              {/* Subtle vertical paper fold shadow on side */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#831843]/40 to-transparent"
+              />
+              {/* Soft specular edge highlight on left */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-white/25 to-transparent"
+              />
+
+              {/* Satin Ribbon Cross Bands */}
               {(stage === 'wrapped' || stage === 'inspected') && (
                 <>
-                  <div className="absolute inset-y-0 w-8 bg-[#FDE68A]" />
-                  <div className="absolute inset-x-0 h-7 bg-[#FDE68A]/90" />
+                  <div className="absolute inset-y-0 w-9 border-x border-[#FFFBEB]/50 bg-gradient-to-r from-[#D97706] via-[#FDE68A] to-[#B45309] shadow-sm" />
+                  <div className="absolute inset-x-0 top-1/2 h-7 -translate-y-1/2 border-y border-[#FFFBEB]/40 bg-gradient-to-b from-[#FDE68A] via-[#F59E0B] to-[#B45309] opacity-90" />
                 </>
               )}
 
-              {stage === 'opened' ? (
+              {/* Crinkled Tissue Paper & Warm Glow when Opened */}
+              {stage === 'opened' && (
                 <motion.div
-                  initial={{ scale: 0.6, opacity: 0 }}
+                  initial={{ scale: 0.7, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  className="flex flex-col items-center px-3 text-white"
+                  className="relative z-10 flex h-full w-full flex-col items-center justify-center bg-gradient-to-t from-[#BE185D] via-[#FFF0F6]/30 to-[#FEF9C3]/85 px-4 text-[#2D1B2E]"
                 >
-                  <Sparkles className="h-9 w-9 text-[#FEF08A]" />
-                  <span className="font-storybook mt-1 text-base font-bold">
-                    Happy 9th!
+                  {/* Scalloped tissue folds */}
+                  <div className="absolute inset-x-0 top-0 flex justify-around">
+                    <span className="h-6 w-12 -translate-y-2 rotate-6 rounded-b-full bg-white/90 shadow-sm" />
+                    <span className="h-7 w-14 -translate-y-2 -rotate-6 rounded-b-full bg-[#FEF9C3]/95 shadow-sm" />
+                    <span className="h-6 w-12 -translate-y-2 rotate-12 rounded-b-full bg-white/90 shadow-sm" />
+                  </div>
+                  <Sparkles className="mt-3 h-8 w-8 text-[#F59E0B]" />
+                  <span className="font-storybook mt-1 text-lg font-bold text-white drop-shadow">
+                    Happy 9th, Abby!
                   </span>
                 </motion.div>
-              ) : (
-                <Gift className="relative z-10 h-9 w-9 text-white drop-shadow" />
               )}
             </motion.button>
           </div>
         </div>
 
-        {/* Contextual Action Controls & Revealed Message */}
-        <div className="mt-5 min-h-[116px] flex flex-col items-center justify-center">
+        {/* Action Controls */}
+        <div className="mt-4 min-h-[110px] flex flex-col items-center justify-center">
           {stage === 'wrapped' && (
             <button
               type="button"
@@ -277,14 +344,14 @@ export function Scene3InteractiveGift({
           {stage === 'inspected' && (
             <div className="space-y-3">
               <p className="text-xs text-[#5C435D]">
-                Grab the golden bow above and drag it aside—or tap below:
+                Drag the silk gold bow aside—or tap below:
               </p>
               <button
                 type="button"
                 onClick={completeUntieRibbon}
                 className="rounded-full bg-[#FEF3C7] px-6 py-3 text-xs font-semibold text-[#92400E] shadow-sm transition-transform hover:scale-105"
               >
-                Untie the Ribbon
+                Untie the Silk Ribbon
               </button>
             </div>
           )}

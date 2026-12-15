@@ -220,11 +220,11 @@ export const FAMILY_WISHES: FamilyWish[] = [
     accentBg: 'bg-[#FFF0F6]',
   },
   {
-    id: 'big-cousin',
-    from: 'Big Cousin',
-    role: 'Your Forever Cheerleader',
+    id: 'fahad-family',
+    from: 'Fahad & Family',
+    role: 'Big Cousin & Family',
     message:
-      'From every family trip to every big smile, you make life so much brighter just by being you. Happy 9th Birthday, Abby—keep shining!',
+      'Happy 9th Birthday, dear Abby! Watching you grow into such a joyful, bright, and kind-hearted girl fills us all with pride. May this ninth year bring you endless smiles, wonderful adventures, and every blessing.',
     accentBg: 'bg-[#FEF9C3]',
   },
   {

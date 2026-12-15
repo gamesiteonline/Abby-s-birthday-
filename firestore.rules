@@ -1,0 +1,62 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'gamesiteonlinetz@gmail.com';
+    }
+
+    function isValidWish(data) {
+      return data.keys().hasAll(['from', 'role', 'message', 'createdAt'])
+        && data.keys().hasOnly(['from', 'role', 'message', 'createdAt'])
+        && data.from is string
+        && data.from.size() >= 1
+        && data.from.size() <= 40
+        && data.role is string
+        && data.role.size() >= 1
+        && data.role.size() <= 40
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 280
+        && data.createdAt == request.time;
+    }
+
+    // Connectivity check document (read-only)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Shared permanent birthday wishes for Abby
+    match /wishes/{wishId} {
+      allow get: if isValidId(wishId);
+      allow list: if true;
+      allow create: if isValidId(wishId) && isValidWish(incoming());
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

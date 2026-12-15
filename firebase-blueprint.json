@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "Wish": {
+      "title": "Birthday Wish",
+      "description": "A public birthday wish star displayed in Abby's Wishes Universe.",
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Display name of the family member or friend sending the wish."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Relationship to Abby (e.g., Big Cousin, Auntie, Friend)."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "description": "The heartfelt birthday message for Abby."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the wish star was placed in the sky."
+        }
+      },
+      "required": ["from", "role", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/wishes/{wishId}": {
+      "schema": { "$ref": "#/entities/Wish" },
+      "description": "Shared permanent birthday wishes visible to all visitors across devices."
+    }
+  }
+}

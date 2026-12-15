@@ -231,7 +231,7 @@ export function Scene2BirthdayRoom({
             </span>
           </motion.button>
 
-          {/* Object 2 (Hero Interactive Object): Glowing Gift Box -> Scene 3 */}
+          {/* Object 2 (Hero Interactive Object): Realistic Satin Gift Box -> Scene 3 */}
           <motion.button
             type="button"
             onClick={() => {
@@ -247,18 +247,31 @@ export function Scene2BirthdayRoom({
           >
             <span
               aria-hidden="true"
-              className="absolute -inset-3 rounded-full bg-[#FBBF24]/25 blur-xl transition-opacity group-hover:opacity-100"
+              className="absolute -inset-3 rounded-full bg-[#FBBF24]/28 blur-xl transition-opacity group-hover:opacity-100"
             />
-            {/* Bow */}
-            <div className="relative z-10 -mb-2 flex items-center justify-center">
-              <span className="h-4 w-5 -rotate-12 rounded-full border-2 border-[#FBBF24] bg-[#FDE68A]" />
-              <span className="h-4 w-5 rotate-12 rounded-full border-2 border-[#FBBF24] bg-[#FDE68A]" />
+            {/* Silk Gold Bow */}
+            <svg viewBox="0 0 120 56" className="relative z-10 -mb-2.5 h-10 w-22 drop-shadow-md" aria-hidden="true">
+              <path d="M58 32 C38 8, 12 16, 18 34 C22 44, 42 40, 58 36 Z" fill="#F59E0B" stroke="#FEF08A" strokeWidth="1.2" />
+              <path d="M62 32 C82 8, 108 16, 102 34 C98 44, 78 40, 62 36 Z" fill="#F59E0B" stroke="#FEF08A" strokeWidth="1.2" />
+              <rect x="52" y="26" width="16" height="14" rx="5" fill="#FBBF24" stroke="#FFFBEB" strokeWidth="1" />
+            </svg>
+            {/* Beveled Gift Lid */}
+            <div
+              style={{
+                background: 'linear-gradient(100deg, #F9A8D4 0%, #EC4899 50%, #BE185D 100%)',
+              }}
+              className="relative z-10 h-5 w-28 rounded-lg border border-white/75 shadow-md sm:h-6 sm:w-36"
+            >
+              <div className="mx-auto h-full w-4 bg-gradient-to-r from-[#D97706] via-[#FEF08A] to-[#B45309]" />
             </div>
-            {/* Gift Lid */}
-            <div className="relative z-10 h-5 w-28 rounded-lg border-2 border-white bg-gradient-to-r from-[#EC4899] to-[#F472B6] shadow-md sm:h-6 sm:w-36" />
             {/* Gift Box Body */}
-            <div className="relative z-10 flex h-20 w-24 items-center justify-center rounded-b-xl border-x-2 border-b-2 border-white bg-gradient-to-b from-[#F472B6] to-[#DB2777] shadow-[0_18px_36px_-8px_rgba(219,39,119,0.45)] sm:h-24 sm:w-32">
-              <div className="h-full w-4 bg-[#FDE68A]" />
+            <div
+              style={{
+                background: 'linear-gradient(100deg, #F9A8D4 0%, #EC4899 42%, #DB2777 78%, #9D174D 100%)',
+              }}
+              className="relative z-10 flex h-20 w-24 items-center justify-center rounded-b-xl border-x border-b border-white/70 shadow-[0_18px_36px_-8px_rgba(157,23,77,0.48)] sm:h-24 sm:w-32"
+            >
+              <div className="h-full w-4 bg-gradient-to-r from-[#D97706] via-[#FEF08A] to-[#B45309]" />
               <Gift className="absolute h-6 w-6 text-white drop-shadow" />
             </div>
 
@@ -268,7 +281,7 @@ export function Scene2BirthdayRoom({
             </span>
           </motion.button>
 
-          {/* Object 3: Mini Birthday Cake Preview -> Quick Jump or Sparkle */}
+          {/* Object 3: Realistic Mini Buttercream Cake Preview */}
           <motion.button
             type="button"
             whileHover={{ y: -6, scale: 1.03 }}
@@ -278,9 +291,8 @@ export function Scene2BirthdayRoom({
               onJumpToCake();
             }}
             aria-label="Go to the birthday cake"
-            className="flex flex-col items-center rounded-2xl border-2 border-white bg-white/90 p-3 shadow-[0_14px_30px_-10px_rgba(245,158,11,0.28)] focus-visible:outline-2 focus-visible:outline-[#DB2777]"
+            className="flex flex-col items-center rounded-2xl border-2 border-white bg-white/95 p-3 shadow-[0_14px_30px_-10px_rgba(245,158,11,0.28)] focus-visible:outline-2 focus-visible:outline-[#DB2777]"
           >
-            {/* Mini 3-candle preview */}
             <div className="flex items-end gap-1.5 pb-0.5">
               {['#F472B6', '#FBBF24', '#A78BFA'].map((c, idx) => (
                 <div key={idx} className="flex flex-col items-center">
@@ -289,8 +301,18 @@ export function Scene2BirthdayRoom({
                 </div>
               ))}
             </div>
-            <div className="h-7 w-16 rounded-t-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBCFE8] border border-white shadow-inner sm:w-20" />
-            <div className="h-5 w-20 rounded-b-lg bg-[#FDE68A] shadow sm:w-24" />
+            <div
+              style={{
+                background: 'linear-gradient(95deg, #FFFDF9 0%, #FCE7F3 60%, #F3D1E2 100%)',
+              }}
+              className="h-7 w-16 rounded-t-xl border border-white shadow-inner sm:w-20"
+            />
+            <div
+              style={{
+                background: 'linear-gradient(95deg, #FFF5F7 0%, #FBCFE8 65%, #E9A6C4 100%)',
+              }}
+              className="h-5 w-20 rounded-b-lg border-x border-b border-white/70 shadow sm:w-24"
+            />
             <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#92400E] sm:text-xs">
               <Sparkles className="h-3 w-3 text-[#F59E0B]" />
               <span>Cake</span>
