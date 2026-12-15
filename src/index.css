@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-storybook {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Safe-area padding utilities for notched Android & iOS phones */
+.safe-pt {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+  }
+  33% {
+    transform: scaleY(1.1) scaleX(0.94) rotate(2deg);
+  }
+  66% {
+    transform: scaleY(0.94) scaleX(1.05) rotate(-2deg);
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(6px, -52px, 0) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: sparkle-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: flame-flicker 0.8s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smoke-rise 1.4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-flame,
+  .animate-smoke {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Abby — The Interactive Birthday World",
+  "description": "A full-screen interactive 9th birthday adventure for Abby: pull the dark room lamp cord, explore her birthday room, unwrap her gift, browse her 3D memory gallery, explore the wishes universe, blow out 9 candles, and discover the final portrait surprise.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
